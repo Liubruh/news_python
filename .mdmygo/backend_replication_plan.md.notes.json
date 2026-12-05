@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "notes": [
+    {
+      "id": "note-604dafd20eafa429",
+      "kind": "text",
+      "color": "yellow",
+      "line": 0,
+      "endOffset": 68,
+      "quote": "# 新闻头条后端系统：从零到一实战与深度学习指南",
+      "body": "",
+      "createdAt": "2026-11-28T22:10:51.3397677+08:00",
+      "updatedAt": "2026-11-28T22:10:51.3397677+08:00"
+    },
+    {
+      "id": "note-ef82a65a490db856",
+      "kind": "code",
+      "color": "blue",
+      "line": 295,
+      "endLine": 295,
+      "quote": ".update_user",
+      "body": "",
+      "createdAt": "2026-11-28T22:38:10.9614432+08:00",
+      "updatedAt": "2026-11-28T22:38:10.9614432+08:00"
+    }
+  ]
+}

@@ -1,11 +1,10 @@
-from fastapi import FastAPI
-from tortoise.contrib.fastapi import register_tortoise
 import uvicorn
-from router import news,user
-from config.database import TORTOISE_ORM
-
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from tortoise.contrib.fastapi import register_tortoise
 
+from config.database import TORTOISE_ORM
+from router import favorite, news, user
 from utils.exception_handlers import register_exception_handlers
 
 # API 接口文档 、 数据库模型文档
@@ -24,7 +23,7 @@ app.add_middleware(
 
 app.include_router(news.router)
 app.include_router(user.router)
-
+app.include_router(favorite.router)
 register_tortoise(
     app,
     config = TORTOISE_ORM,

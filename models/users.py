@@ -1,9 +1,10 @@
-from datetime import datetime, timezone
+
+from enum import Enum
 
 from tortoise import fields
-from tortoise.models import Model
 from tortoise.indexes import Index
-from enum import Enum
+from tortoise.models import Model
+
 
 class Gender(str, Enum):
     MALE = "male"

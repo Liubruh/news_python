@@ -1,5 +1,9 @@
 from fastapi import APIRouter, HTTPException, Query
+
+from common.result import Result
 from crud import news
+from schemas.news import NewsDetailResponse
+
 router = APIRouter(prefix="/api/news", tags=['news'])
 
 # 添加路由 -> 定义模型类 -> 封装CRUD方法 -> 路由处理函数调用方法
@@ -51,18 +55,8 @@ async def get_news_detail(news_id:int = Query(..., alias="id")):
             detail="Not Found！"
         )
     related_list = await news.get_related_news(news_id, news_detail.category_id)
-    return {
-        "code": 200,
-        "message": "success",
-        "data":{
-            "id": news_detail.id,
-            "title": news_detail.title,
-            "content":news_detail.content,
-            "image": news_detail.image,
-            "author":news_detail.author,
-            "publishTime":news_detail.publish_time,
-            "categoryId":news_detail.category_id,
-            "views":news_detail.views,
-            "relatedNews":related_list
-        }
-    }
+    detail_data = NewsDetailResponse.model_validate(
+        news_detail
+    )
+    detail_data.related_news = related_list
+    return Result.success(data=detail_data)

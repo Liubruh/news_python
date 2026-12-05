@@ -19,7 +19,7 @@ class Base(models.Model):
 
 class news_category(Base):
     id:  int = fields.IntField(pk=True)
-    name = fields.CharField(max_length=50, null=False, unique=True, description="学生姓名")
+    name = fields.CharField(max_length=50, null=False, unique=True, description="分类名称")
     sort_order = fields.IntField(null=False, default=0, description="排序")
 
     def __str__(self):

@@ -1,5 +1,7 @@
-from models.news import news_category, news
 from tortoise.expressions import F
+
+from models.news import news, news_category
+
 
 async def get_categories(skip: int = 0, limit: int=100):
     categories = await news_category.all().offset(skip).limit(limit)
@@ -44,4 +46,6 @@ async def get_related_news(news_id:int, category_id:int, limit:int = 5):
         "content":news.content,
         "image": news.image,
         "author":news.author,
+        "categoryId": news.category_id,
+        "views": news.views,
     } for news in news_list]
